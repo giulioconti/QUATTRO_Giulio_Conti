@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Il menù di Quattro Ristorante Pizzeria a Pavia: antipasti, primi, secondi, pinsa, pizza, dolci e bevande.">
+    <title>Menù | Quattro Ristorante Pizzeria</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header>
+        <h1>
+            <a href="home.html">
+                <img src="img/nome_ristorante.jpg" alt="Quattro Ristorante Pizzeria">
+            </a>
+        </h1>
+
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="hamburger" aria-label="Apri o chiudi il menù di navigazione">☰</label>
+
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="menu.html" aria-current="page">Menù</a></li>
+                <li><a href="prenota.html">Prenota</a></li>
+                <li><a href="galleria.html">Galleria</a></li>
+                <li><a href="contatti.html">Contatti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <h2>Menù</h2>
+        <p>Il menù può variare in base alla stagione e alla disponibilità dei prodotti. I piatti sottolineati hanno la foto nella galleria.</p>
+
+
+        <!-- ANTIPASTI -->
+        <details>
+            <summary>Antipasti</summary>
+            <ul class="piatti-menu">
+                <li>
+                    <div class="riga">
+                        <a href="galleria.html#millefoglie">Millefoglie di melanzane</a>
+                        <span class="prezzo">12,00 €</span>
+                    </div>
+                    <p>Melanzane, mozzarella e salsa di pomodoro.</p>
+                </li>
+                
+                <li>
+                    <div class="riga">
+                        <span>Tagliere di salumi e formaggi</span>
+                        <span class="prezzo">14,00 €</span>
+                    </div>
+                    <p>Selezione di salumi e formaggi con pane caldo.</p>
+                </li>
+            </ul>
+        </details>
+
+        <!-- PRIMI -->
+        <details>
+            <summary>Primi</summary>
+            <ul class="piatti-menu">
+                <li>
+                    <div class="riga">
+                        <span>Primo piatto 1</span>
+                        <span class="prezzo">10,00 €</span>
+                    </div>
+                    <p>Descrizione breve.</p>
+                </li>
+                <li>
+                    <div class="riga">
+                        <span>Primo piatto 2</span>
+                        <span class="prezzo">11,00 €</span>
+                    </div>
+                    <p>Descrizione breve.</p>
+                </li>
+            </ul>
+        </details>
+
+        <!-- SECONDI -->
+        <details>
+            <summary>Secondi</summary>
+            <ul class="piatti-menu">
+                <li>
+                    <div class="riga">
+                        <span>Secondo piatto 1</span>
+                        <span class="prezzo">14,00 €</span>
+                    </div>
+                    <p>Descrizione breve.</p>
+                </li>
+                <li>
+                    <div class="riga">
+                        <span>Secondo piatto 2</span>
+                        <span class="prezzo">15,00 €</span>
+                    </div>
+                    <p>Descrizione breve.</p>
+                </li>
+            </ul>
+        </details>
+
+                <!-- PINSA -->
+        <details>
+            <summary>Pinsa</summary>
+            <ul class="piatti-menu">
+                <li>
+                    <div class="riga">
+                        <span>Pinsa metà tonno e metà margherita</span>
+                        <span class="prezzo">10,00 €</span>
+                    </div>
+                    <p>Metà con tonno, cipolla e olive, metà con pomodoro, mozzarella e basilico.</p>
+                </li>
+                <li>
+                    <div class="riga">
+                        <span>Pinsa 2</span>
+                        <span class="prezzo">9,00 €</span>
+                    </div>
+                    <p>Descrizione breve.</p>
+                </li>
+            </ul>
+        </details>
+
+        <!-- PIZZA -->
+        <details>
+            <summary>Pizza</summary>
+            <ul class="piatti-menu">
+                <li>
+                    <div class="riga">
+                        <span>Pizza ortolana</span>
+                        <span class="prezzo">9,00 €</span>
+                    </div>
+                    <p>Base bianca con mozzarella e verdure di stagione.</p>
+                </li>
+                <li>
+                    <div class="riga">
+                        <span>Margherita</span>
+                        <span class="prezzo">7,00 €</span>
+                    </div>
+                    <p>Pomodoro, mozzarella e basilico.</p>
+                </li>
+            </ul>
+        </details>
+
+        <!-- CALZONI -->
+        <details>
+            <summary>Calzoni</summary>
+            <ul class="piatti-menu">
+                <li>
+                    <div class="riga">
+                        <span>Calzone classico</span>
+                        <span class="prezzo">8,00 €</span>
+                    </div>
+                    <p>Pomodoro, mozzarella e prosciutto cotto.</p>
+                </li>
+                <li>
+                    <div class="riga">
+                        <span>Calzone 2</span>
+                        <span class="prezzo">8,50 €</span>
+                    </div>
+                    <p>Descrizione breve.</p>
+                </li>
+            </ul>
+        </details>
+
+        <!-- FARINATA E FOCACCIA DI RECCO -->
+        <details>
+            <summary>Farinata e focaccia di Recco</summary>
+            <ul class="piatti-menu">
+                <li>
+                    <div class="riga">
+                        <span>Farinata di ceci</span>
+                        <span class="prezzo">5,00 €</span>
+                    </div>
+                    <p>sottile e croccante.</p>
+                </li>
+                <li>
+                    <div class="riga">
+                        <span>Focaccia di Recco</span>
+                        <span class="prezzo">9,00 €</span>
+                    </div>
+                    <p>Sfoglia sottilissima ripiena di formaggio fresco.</p>
+                </li>
+            </ul>
+        </details>
+
+        <!-- DOLCI -->
+        <details>
+            <summary>Dolci</summary>
+            <ul class="piatti-menu">
+                <li>
+                    <div class="riga">
+                        <span>Dolce 1</span>
+                        <span class="prezzo">5,00 €</span>
+                    </div>
+                    <p>Descrizione breve.</p>
+                </li>
+                <li>
+                    <div class="riga">
+                        <span>Dolce 2</span>
+                        <span class="prezzo">5,00 €</span>
+                    </div>
+                    <p>Descrizione breve.</p>
+                </li>
+            </ul>
+        </details>
+
+        <!-- BEVANDE -->
+        <details>
+            <summary>Bevande</summary>
+            <ul class="piatti-menu">
+                <li>
+                    <div class="riga">
+                        <span>Acqua naturale / frizzante</span>
+                        <span class="prezzo">2,00 €</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="riga">
+                        <span>Birra</span>
+                        <span class="prezzo">4,00 €</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="riga">
+                        <span>Vino della casa (calice)</span>
+                        <span class="prezzo">4,00 €</span>
+                    </div>
+                </li>
+                <li>
+                    <div class="riga">
+                        <span>Caffè</span>
+                        <span class="prezzo">1,50 €</span>
+                    </div>
+                </li>
+            </ul>
+        </details>
+
+        <p>Per allergie o intolleranze chiedi al personale prima di ordinare.</p>
+    </main>
+
+    <footer>
+        <p>Quattro Ristorante Pizzeria</p>
+        <p>Strada Sora, 17, 27100 Pavia Italia</p>
+        <p>Telefono: <a href="tel:+3903821543247">0382 154 3247</a></p>
+    </footer>
+</body>
+</html>

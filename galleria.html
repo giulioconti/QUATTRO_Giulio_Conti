@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Quattro Ristorante Pizzeria a Pavia, in Strada Sora 17: pizza e cucina lombarda in un locale accogliente dall'atmosfera familiare.">
+    <title>Galleria | Quattro Ristorante Pizzeria</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Lato:wght@400;700&family=Playfair+Display:wght@500;700&display=swap" rel="stylesheet">
+
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <header>
+        <h1>
+            <a href="home.html">
+                <img src="img/nome_ristorante.jpg" alt="Quattro Ristorante Pizzeria">
+            </a>
+        </h1>
+
+        <input type="checkbox" id="menu-toggle">
+        <label for="menu-toggle" class="hamburger" aria-label="Apri o chiudi il menù di navigazione">☰</label>
+
+        <nav>
+            <ul>
+                <li><a href="home.html">Home</a></li>
+                <li><a href="menu.html">Menù</a></li>
+                <li><a href="prenota.html">Prenota</a></li>
+                <li><a href="galleria.html" aria-current="page">Galleria</a></li>
+                <li><a href="contatti.html">Contatti</a></li>
+            </ul>
+        </nav>
+    </header>
+
+  <main>
+        <h2>Galleria</h2>
+
+        <nav class="categorie">
+            <a href="#antipasti">Antipasti</a>
+            <a href="#primi">Primi</a>
+            <a href="#secondi">Secondi</a>
+            <a href="#pinsa">Pinsa</a>
+            <a href="#pizza">Pizza</a>
+            <a href="#dolci">Dolci</a>
+        </nav>
+
+
+        <section id="antipasti">
+            <h3>Antipasti</h3>
+            <div class="miniature">
+                <a href="#millefoglie">
+                    <img src="img/millefoglie.jpg" alt="Millefoglie di melanzane con mozzarella e basilico">
+                </a>
+            </div>
+        </section>
+
+
+        <section id="primi">
+            <h3>Primi</h3>
+            <div class="miniature">
+                <a href="#millefoglie">
+                    <img src="img/millefoglie.jpg" alt="Millefoglie di melanzane con mozzarella e basilico">
+                </a>
+            </div>
+        </section>
+
+
+        <section id="secondi">
+            <h3>Secondi</h3>
+            <div class="miniature">
+                <a href="#millefoglie">
+                    <img src="img/millefoglie.jpg" alt="Millefoglie di melanzane con mozzarella e basilico">
+                </a>
+            </div>
+        </section>
+
+
+        <section id="pinsa">
+            <h3>Pinsa</h3>
+            <div class="miniature">
+                <a href="#pinsa-tonno">
+                    <img src="img/pinsa.jpg" alt="Pinsa metà tonno e cipolla, metà margherita">
+                </a>
+            </div>
+        </section>
+
+
+        <section id="pizza">
+            <h3>Pizza</h3>
+            <div class="miniature">
+                <a href="#ortolana">
+                    <img src="img/ortolana.jpg" alt="pizza con verdure, base bianca">
+                </a>
+            </div>
+        </section>
+
+
+        <section id="dolci">
+            <h3>Dolci</h3>
+            <div class="miniature">
+                <a href="#pinsa-tonno">
+                    <img src="img/pinsa.jpg" alt="Pinsa metà tonno e cipolla, metà margherita">
+                </a>
+            </div>
+        </section>
+
+
+        
+
+
+        <div class="lightbox" id="millefoglie">
+            <a class="chiudi" href="#!">X</a>
+            <img src="img/millefoglie.jpg" alt="Millefoglie di melanzane con mozzarella e basilico">
+        </div>
+
+
+        <div class="lightbox" id="pinsa-tonno">
+            <a class="chiudi" href="#!">X</a>
+            <img src="img/pinsa.jpg" alt="Pinsa metà tonno e cipolla, metà margherita">
+        </div>
+
+
+        <div class="lightbox" id="ortolana">
+            <a class="chiudi" href="#!">X</a>
+            <img src="img/ortolana.jpg" alt="pizza con verdure, base bianca">
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Quattro Ristorante Pizzeria</p>
+        <p>Strada Sora, 17, 27100 Pavia Italia</p>
+        <p>Telefono: <a href="tel:+3903821543247">0382 154 3247 </a></p>
+    </footer>
+</body>
+</html>

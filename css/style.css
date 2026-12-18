@@ -1,0 +1,557 @@
+/* ==========================================================
+   QUATTRO RISTORANTE PIZZERIA - foglio di stile
+
+   Indice
+   1.  Variabili
+   2.  Base (reset, body, titoli, link)
+   3.  Layout (header, navbar, main, footer)
+   4.  Componenti comuni (bottone)
+   5.  Home (card dei piatti, animazione)
+   6.  Galleria (categorie, miniature, lightbox)
+   7.  Menù (details, lista piatti)
+   8.  Contatti
+   9.  Prenota (form)
+   10. Responsive (sempre dopo tutto il resto)
+   ========================================================== */
+
+
+/* ---------- 1. VARIABILI ---------- */
+:root {
+    --crema: #F5ECD9;
+    --marrone: #4A2C1A;
+    --mattone: #A64B2A;
+    --ocra: #C9973F;
+    --oliva: #6B7A3A;
+    --testo: #2B1B12;
+    --card: #FBF6EA;
+    --ombra: 0 4px 10px rgba(0, 0, 0, 0.15);
+}
+
+
+/* ---------- 2. BASE ---------- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: var(--crema);
+    color: var(--testo);
+    font-family: 'Lato', sans-serif;
+    line-height: 1.6;
+}
+
+h1, h2, h3 {
+    font-family: 'Playfair Display', serif;
+    text-align: center;
+}
+
+h2 {
+    padding: 2rem 0 1rem;
+    color: var(--oliva);
+}
+
+h3 {
+    padding: 1rem 0 0.5rem;
+}
+
+a {
+    color: var(--crema);
+    text-decoration: none;
+}
+
+a:hover {
+    color: var(--ocra);
+}
+
+
+/* ---------- 3. LAYOUT ---------- */
+
+/* Header (con striscia a righe da tenda in basso) */
+header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    padding: 1rem 2rem;
+    background-color: var(--marrone);
+    background-image: repeating-linear-gradient(90deg, var(--mattone) 0 20px, var(--crema) 20px 40px);
+    background-size: 100% 12px;
+    background-position: bottom;
+    background-repeat: no-repeat;
+    color: var(--crema);
+}
+
+header h1 {
+    padding: 0;
+}
+
+header img {
+    display: block;
+    height: 90px;
+    width: auto;
+}
+
+/* Navbar */
+nav ul {
+    display: flex;
+    gap: 1.5rem;
+    list-style: none;
+}
+
+nav ul a {
+    display: block;
+    padding-bottom: 0.2rem;
+    border-bottom: 2px solid transparent;
+}
+
+/* Voce della pagina attuale */
+nav ul a[aria-current="page"] {
+    color: var(--ocra);
+    border-bottom-color: var(--ocra);
+}
+
+/* Hamburger: checkbox nascosto + icona (visibile solo su mobile) */
+#menu-toggle {
+    position: absolute;
+    opacity: 0;
+    pointer-events: none;
+}
+
+.hamburger {
+    display: none;
+    color: var(--crema);
+    font-size: 2rem;
+    line-height: 1;
+    cursor: pointer;
+}
+
+#menu-toggle:focus-visible + .hamburger {
+    outline: 2px solid var(--ocra);
+}
+
+/* Contenuto centrale */
+main {
+    flex: 1;
+    width: 100%;
+    max-width: 1000px;
+    margin: 0 auto;
+    padding: 2rem;
+}
+
+main > p {
+    padding: 0 1rem 1rem;
+}
+
+/* Link dentro i paragrafi (altrimenti sarebbero crema su crema) */
+main p a {
+    color: var(--mattone);
+    text-decoration: underline;
+}
+
+main p a:hover {
+    color: var(--ocra);
+}
+
+/* Footer (con striscia a righe in alto) */
+footer {
+    margin-top: 2rem;
+    padding: 1rem;
+    background-color: var(--marrone);
+    background-image: repeating-linear-gradient(90deg, var(--mattone) 0 20px, var(--crema) 20px 40px);
+    background-size: 100% 12px;
+    background-position: top;
+    background-repeat: no-repeat;
+    color: var(--crema);
+    text-align: center;
+}
+
+
+/* ---------- 4. COMPONENTI COMUNI ---------- */
+.btn {
+    display: block;
+    width: fit-content;
+    margin: 1rem auto;
+    padding: 1rem 2rem;
+    background-color: var(--marrone);
+    border-radius: 20px;
+    text-align: center;
+}
+
+
+/* ---------- 5. HOME ---------- */
+
+/* Animazione di ingresso */
+@keyframes entra {
+    from { opacity: 0; transform: translateY(20px); }
+    to   { opacity: 1; transform: translateY(0); }
+}
+
+main > h2,
+main section,
+.piatti article {
+    animation: entra 0.8s ease backwards;
+}
+
+.piatti article:nth-child(2) { animation-delay: 0.15s; }
+.piatti article:nth-child(3) { animation-delay: 0.3s; }
+
+/* Griglia dei piatti */
+.piatti {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+/* Card */
+article {
+    display: flex;
+    flex-direction: column;
+    padding: 1rem;
+    background-color: var(--card);
+    border-radius: 10px;
+    box-shadow: var(--ombra);
+    transition: transform 0.2s;
+}
+
+article:hover {
+    transform: translateY(-5px);
+}
+
+article img {
+    display: block;
+    width: 100%;
+    max-width: 300px;
+    height: 200px;
+    margin: auto;
+    object-fit: cover;
+    border: 2px solid var(--testo);
+    border-radius: 10px;
+}
+
+.price {
+    margin-top: auto;
+    font-weight: bold;
+    text-align: center;
+}
+
+
+/* ---------- 6. GALLERIA ---------- */
+
+/* Barra delle categorie */
+.categorie {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 1rem;
+    margin-bottom: 1rem;
+}
+
+.categorie a {
+    padding: 1rem;
+    background-color: var(--marrone);
+    color: var(--crema);
+    border-radius: 30px;
+}
+
+.categorie a:hover {
+    color: var(--ocra);
+}
+
+/* Miniature in stile polaroid */
+.miniature {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1rem;
+}
+
+.miniature img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border: 8px solid #fff;
+    border-bottom-width: 24px;
+    border-radius: 4px;
+    box-shadow: var(--ombra);
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+
+.miniature a:nth-child(odd) img  { transform: rotate(-2deg); }
+.miniature a:nth-child(even) img { transform: rotate(2deg); }
+
+.miniature a:hover img {
+    transform: rotate(0) scale(1.05);
+}
+
+/* Lightbox (foto ingrandita) */
+.lightbox {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background-color: rgba(0, 0, 0, 0.85);
+}
+
+.lightbox:target {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.lightbox img {
+    max-width: 90%;
+    max-height: 80vh;
+    object-fit: contain;
+    border-radius: 30px;
+}
+
+.chiudi {
+    position: absolute;
+    top: 1rem;
+    right: 2rem;
+    padding: 1rem;
+    font-size: 2rem;
+}
+
+
+/* ---------- 7. MENU ---------- */
+
+/* Ogni categoria */
+details {
+    margin-bottom: 1rem;
+    border-radius: 30px;
+}
+
+details[open] {
+    background-color: var(--card);
+    box-shadow: var(--ombra);
+}
+
+/* Riga cliccabile con il nome della categoria */
+summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 1rem 1.5rem;
+    background-color: var(--marrone);
+    border-radius: 30px;
+    color: var(--crema);
+    font-family: 'Playfair Display', serif;
+    list-style: none;
+    cursor: pointer;
+}
+
+/* Toglie la freccetta di default anche su Safari */
+summary::-webkit-details-marker {
+    display: none;
+}
+
+/* Simbolo + / - a destra */
+summary::after {
+    content: '+';
+    font-size: 1.5rem;
+}
+
+details[open] summary::after {
+    content: '\2212';
+}
+
+/* Lista dei piatti */
+.piatti-menu {
+    padding: 1rem 1.5rem;
+    list-style: none;
+}
+
+.piatti-menu li {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--ocra);
+}
+
+.piatti-menu li:last-child {
+    border-bottom: none;
+}
+
+.piatti-menu p {
+    font-size: 0.95rem;
+}
+
+/* Nome a sinistra, prezzo a destra */
+.riga {
+    display: flex;
+    justify-content: space-between;
+    gap: 1rem;
+}
+
+.riga a {
+    color: var(--marrone);
+    text-decoration: underline;
+}
+
+.riga a:hover {
+    color: var(--mattone);
+}
+
+.prezzo {
+    color: var(--mattone);
+    font-weight: bold;
+}
+
+
+/* ---------- 8. CONTATTI ---------- */
+.contatti-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 1rem;
+}
+
+.scheda {
+    padding: 1rem 1rem 1.5rem;
+    background-color: var(--card);
+    border-radius: 10px;
+    box-shadow: var(--ombra);
+    text-align: center;
+}
+
+.mappa {
+    margin-top: 2rem;
+}
+
+.mappa iframe {
+    display: block;
+    width: 100%;
+    height: 350px;
+    border: 0;
+    border-radius: 10px;
+    box-shadow: var(--ombra);
+}
+
+
+/* ---------- 9. PRENOTA ---------- */
+.intro {
+    max-width: 600px;
+    margin: 0 auto 1.5rem;
+    text-align: center;
+}
+
+.prenota-form {
+    max-width: 600px;
+    margin: 0 auto;
+    padding: 1.5rem;
+    background-color: var(--card);
+    border-radius: 10px;
+    box-shadow: var(--ombra);
+}
+
+.campo {
+    margin-bottom: 1rem;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 0.25rem;
+    font-weight: bold;
+}
+
+/* Data, orario e persone sulla stessa riga */
+.campi-riga {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 1rem;
+}
+
+input,
+select,
+textarea {
+    width: 100%;
+    padding: 0.75rem;
+    background-color: #fff;
+    border: 2px solid var(--ocra);
+    border-radius: 10px;
+    color: var(--testo);
+    font: inherit;
+}
+
+input:focus,
+select:focus,
+textarea:focus {
+    outline: none;
+    border-color: var(--mattone);
+}
+
+/* Colora i campi solo dopo che l'utente li ha toccati */
+input:user-invalid,
+select:user-invalid,
+textarea:user-invalid {
+    border-color: red;
+}
+
+input:user-valid,
+select:user-valid {
+    border-color: var(--oliva);
+}
+
+/* Casella della privacy */
+.privacy {
+    display: flex;
+    align-items: flex-start;
+    gap: 0.5rem;
+}
+
+.privacy input {
+    width: auto;
+    margin-top: 0.35rem;
+}
+
+.privacy label {
+    margin: 0;
+    font-weight: normal;
+}
+
+/* Il pulsante "Invia" usa lo stile .btn */
+button.btn {
+    border: none;
+    color: var(--crema);
+    font: inherit;
+    cursor: pointer;
+}
+
+
+/* ---------- 10. RESPONSIVE ---------- */
+@media (max-width: 700px) {
+    .hamburger {
+        display: block;
+    }
+
+    header nav {
+        display: none;
+        width: 100%;
+    }
+
+    #menu-toggle:checked ~ nav {
+        display: block;
+    }
+
+    nav ul {
+        flex-direction: column;
+        align-items: center;
+        gap: 0.5rem;
+        padding-top: 1rem;
+    }
+
+    main {
+        padding: 1rem;
+    }
+}
+
+
+
